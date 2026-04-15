@@ -6,11 +6,18 @@
 设备管理器 → 网络适配器 → WiFi 适配器 → 属性 → 高级
 → Power Saving Mode → 改为 "Highest Performance" 或 5
 → U-APSD → Disabled
-或ps方式：
-# 找到 WiFi 适配器名称
-Get-NetAdapter | Where-Object {$_.PhysicalMediaType -eq 'Native 802.11'}
 
-# 设置为高性能电源方案（同时影响网卡省电）
+ 或用ps方式
+> 找到 WiFi 适配器名称
+```
+Get-NetAdapter | Where-Object {$_.PhysicalMediaType -eq 'Native 802.11'}
+```
+
+> 设置为高性能电源方案（同时影响网卡省电）
+```
 powercfg /setactive SCHEME_MIN
+```
+
 2.  如果改surface节能模式不好使，就改wifi配置
+
 在 AP 管理界面找 DTIM Interval（也叫 DTIM Period），改成 1，这样 AP 每个 Beacon（100ms）就会通知 Surface 来取数据，不会让它长时间睡着。
